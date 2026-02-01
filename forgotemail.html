@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Email</title>
+    <style>
+        body {
+            background: #f5f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .forgot-container {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+            width: 350px;
+        }
+        .forgot-container h2 {
+            margin-bottom: 24px;
+            color: #333;
+            text-align: center;
+        }
+        .forgot-container label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+        }
+        .forgot-container input[type="email"],
+        .forgot-container input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .forgot-container button {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .forgot-container button:hover {
+            background: #0056b3;
+        }
+        .forgot-container .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 16px;
+            color: #007bff;
+            text-decoration: none;
+        }
+        .forgot-container .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="forgot-container">
+        <h2>Forgot Email</h2>
+        <form id="forgotEmailForm">
+            <label for="email">Enter your email</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="password">Enter your password</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit">Access Profile</button>
+        </form>
+        <a class="back-link" href="index.html">Back to Login</a>
+    </div>
+    <script>
+        document.getElementById('forgotEmailForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (user) {
+                localStorage.setItem('loggedInUser', JSON.stringify(user));
+                alert('Access granted. Redirecting to profile edit.');
+                window.location.href = 'editprofile.html';
+            } else {
+                alert('Invalid email or password!');
+            }
+        });
+    </script>
+</body>
+</html>

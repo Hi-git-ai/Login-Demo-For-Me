@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Password</title>
+    <style>
+        body {
+            background: #f5f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .reset-container {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+            width: 350px;
+        }
+        .reset-container h2 {
+            margin-bottom: 24px;
+            color: #333;
+            text-align: center;
+        }
+        .reset-container label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+        }
+        .reset-container input[type="email"],
+        .reset-container input[type="text"],
+        .reset-container input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .reset-container button {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .reset-container button:hover {
+            background: #0056b3;
+        }
+        .reset-container .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 16px;
+            color: #007bff;
+            text-decoration: none;
+        }
+        .reset-container .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="reset-container">
+        <h2>Reset Password</h2>
+        <form id="resetForm">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="code">Reset Code</label>
+            <input type="text" id="code" name="code" required>
+
+            <label for="newPassword">New Password</label>
+            <input type="password" id="newPassword" name="newPassword" required>
+
+            <label for="confirmPassword">Confirm New Password</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" required>
+
+            <button type="submit">Reset Password</button>
+        </form>
+        <a class="back-link" href="index.html">Back to Login</a>
+    </div>
+    <script>
+        document.getElementById('resetForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value;
+            const code = document.getElementById('code').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (newPassword !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+
+            const resetData = JSON.parse(localStorage.getItem('resetCodes') || '{}');
+            if (resetData[email] && resetData[email] === code) {
+                // Update user password
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                const userIndex = users.findIndex(u => u.email === email);
+                if (userIndex !== -1) {
+                    users[userIndex].password = newPassword;
+                    localStorage.setItem('users', JSON.stringify(users));
+                    // Remove the reset code
+                    delete resetData[email];
+                    localStorage.setItem('resetCodes', JSON.stringify(resetData));
+                    alert('Password reset successful! You can now log in with your new password.');
+                    window.location.href = 'index.html';
+                } else {
+                    alert('User not found!');
+                }
+            } else {
+                alert('Invalid email or reset code!');
+            }
+        });
+    </script>
+</body>
+</html>

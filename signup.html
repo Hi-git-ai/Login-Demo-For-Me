@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <style>
+        body {
+            background: #f5f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .signup-container {
+            background: #fff;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+            width: 400px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .signup-container h2 {
+            margin-bottom: 24px;
+            color: #333;
+            text-align: center;
+        }
+        .signup-container label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+        }
+        .signup-container input[type="email"],
+        .signup-container input[type="password"],
+        .signup-container input[type="text"],
+        .signup-container input[type="tel"],
+        .signup-container input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .signup-container button {
+            width: 100%;
+            padding: 12px;
+            background: #28a745;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .signup-container button:hover {
+            background: #218838;
+        }
+        .signup-container .login-link {
+            display: block;
+            text-align: center;
+            margin-top: 16px;
+            color: #007bff;
+            text-decoration: none;
+        }
+        .signup-container input[type="checkbox"] {
+            margin-right: 8px;
+        }
+        .signup-container .terms {
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <h2>Create an Account</h2>
+        <form id="signupForm">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" name="firstName" required>
+
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" name="lastName" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="recoveryEmail">Recovery Email (optional)</label>
+            <input type="email" id="recoveryEmail" name="recoveryEmail">
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required minlength="8">
+
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" required>
+
+            <label for="phone">Phone Number (optional)</label>
+            <input type="tel" id="phone" name="phone">
+
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="dob" required>
+
+            <div class="terms">
+                <input type="checkbox" id="terms" name="terms" required>
+                <label for="terms">I agree to the <a href="#" target="_blank">Terms of Service</a> and <a href="#" target="_blank">Privacy Policy</a></label>
+            </div>
+
+            <button type="submit">Sign Up</button>
+        </form>
+        <a class="login-link" href="index.html">Already have an account? Log in</a>
+    </div>
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const terms = document.getElementById('terms').checked;
+            const email = document.getElementById('email').value;
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const phone = document.getElementById('phone').value;
+            const dob = document.getElementById('dob').value;
+            const recoveryEmail = document.getElementById('recoveryEmail').value;
+
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+
+            if (!terms) {
+                alert('You must agree to the terms!');
+                return;
+            }
+
+            // Check if user already exists
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            if (users.find(u => u.email === email)) {
+                alert('An account with this email already exists!');
+                return;
+            }
+
+            // Store user data
+            users.push({ email, password, firstName, lastName, phone, dob, recoveryEmail });
+            localStorage.setItem('users', JSON.stringify(users));
+
+            // Simulate account creation
+            alert(`Account created successfully for ${firstName} ${lastName} (${email})!`);
+            // Redirect to login
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

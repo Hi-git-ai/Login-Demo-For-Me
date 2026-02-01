@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password</title>
+    <style>
+        body {
+            background: #f5f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .forgot-container {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+            width: 350px;
+        }
+        .forgot-container h2 {
+            margin-bottom: 24px;
+            color: #333;
+            text-align: center;
+        }
+        .forgot-container label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+        }
+        .forgot-container input[type="email"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .forgot-container button {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .forgot-container button:hover {
+            background: #0056b3;
+        }
+        .forgot-container .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 16px;
+            color: #007bff;
+            text-decoration: none;
+        }
+        .forgot-container .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="forgot-container">
+        <h2>Forgot Password</h2>
+        <form id="forgotForm">
+            <div style="margin-bottom: 18px;">
+                <label><input type="radio" name="resetMethod" value="email" checked> Reset via Email</label><br>
+                <label><input type="radio" name="resetMethod" value="phone"> Reset via Phone</label>
+            </div>
+            <label for="email">Enter your email address</label>
+            <input type="email" id="email" name="email" required>
+            <label for="phone" style="display: none;">Enter your phone number</label>
+            <input type="tel" id="phone" name="phone" style="display: none;">
+            <button type="submit">Send Reset Code</button>
+        </form>
+        <a class="back-link" href="index.html">Back to Login</a>
+    </div>
+    <script>
+        const emailLabel = document.querySelector('label[for="email"]');
+        const emailInput = document.getElementById('email');
+        const phoneLabel = document.querySelector('label[for="phone"]');
+        const phoneInput = document.getElementById('phone');
+        const radios = document.querySelectorAll('input[name="resetMethod"]');
+
+        radios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.value === 'email') {
+                    emailLabel.style.display = 'block';
+                    emailInput.style.display = 'block';
+                    emailInput.required = true;
+                    phoneLabel.style.display = 'none';
+                    phoneInput.style.display = 'none';
+                    phoneInput.required = false;
+                } else {
+                    emailLabel.style.display = 'none';
+                    emailInput.style.display = 'none';
+                    emailInput.required = false;
+                    phoneLabel.style.display = 'block';
+                    phoneInput.style.display = 'block';
+                    phoneInput.required = true;
+                }
+            });
+        });
+
+        document.getElementById('forgotForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const method = document.querySelector('input[name="resetMethod"]:checked').value;
+            const value = method === 'email' ? document.getElementById('email').value : document.getElementById('phone').value;
+            
+            if (method === 'email') {
+                // Check if user exists
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                const user = users.find(u => u.email === value);
+                if (!user) {
+                    alert('No account found with this email address.');
+                    return;
+                }
+                
+                // Generate a 6-digit reset code
+                const resetCode = Math.floor(100000 + Math.random() * 900000).toString();
+                
+                // Store the reset code with email
+                const resetData = JSON.parse(localStorage.getItem('resetCodes') || '{}');
+                resetData[value] = resetCode;
+                localStorage.setItem('resetCodes', JSON.stringify(resetData));
+                
+                // In a real app, send email here. For demo, show the code in alert.
+                alert(`Password reset code sent to ${value}. Code: ${resetCode} (In real app, this would be emailed)`);
+                
+                // Redirect to reset page
+                window.location.href = 'reset.html';
+            } else {
+                // For phone, not implemented, just alert
+                alert(`Password reset via phone is not implemented yet. Please use email.`);
+            }
+        });
+    </script>
+</body>
+</html>

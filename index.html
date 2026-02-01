@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+        body {
+            background: #f5f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .login-container {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+            width: 350px;
+        }
+        .login-container h2 {
+            margin-bottom: 12px;
+            color: #333;
+            text-align: center;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 500;
+        }
+        #buttonDiv {
+            margin-top: -10px;
+        }
+        .login-container label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+        }
+        .login-container input[type="text"],
+        .login-container input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .login-container button {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .login-container button:hover {
+            background: #0056b3;
+        }
+        .login-container .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .login-container .signup-link {
+            display: block;
+            text-align: center;
+            margin-top: 16px;
+            color: #007bff;
+            text-decoration: none;
+        }
+        .login-container .signup-link:hover {
+            text-decoration: underline;
+        }
+        .login-container .forgot-link {
+            color: #007bff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .login-container .google-btn {
+            width: 100%;
+            padding: 12px;
+            background: #db4437;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-container .google-btn:hover {
+            background: #c23321;
+        }
+        .login-container .google-btn img {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Google</h2>
+        <div id="buttonDiv"></div>
+        <form id="loginForm">
+            <label for="username">Email</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+
+            <div class="options">
+                <label style="margin-bottom:0; font-size:14px;">
+                    <input type="checkbox" name="remember"> Remember me
+                </label>
+                <a class="forgot-link" href="forgot.html">Forgot password?</a>
+                <a class="forgot-link" href="forgotemail.html">Edit profile?</a>
+            </div>
+
+            <button type="submit">Login</button>
+        </form>
+        <a class="signup-link" href="signup.html">Don't have an account? Sign up</a>
+        <p style="text-align: center; font-size: 12px; color: #666; margin-top: 10px;">
+            Test account: test@example.com / password123
+        </p>
+    </div>
+    <script>
+        // Initialize with a default user if no users exist
+        if (!localStorage.getItem('users')) {
+            localStorage.setItem('users', JSON.stringify([{
+                email: 'test@example.com',
+                password: 'password123',
+                firstName: 'Test',
+                lastName: 'User',
+                phone: '123-456-7890',
+                dob: '2000-01-01'
+            }]));
+        }
+
+          if (!localStorage.getItem('users')) {
+            localStorage.setItem('users', JSON.stringify([{
+                email: 'for@ex.inp',
+                password: 'password000',
+                firstName: 'For',
+                lastName: 'Example',
+                phone: '9419-009-483',
+                dob: '1234-01-01'
+            }]));
+        }
+        function handleCredentialResponse(response) {
+            // Decode the JWT token
+            const responsePayload = parseJwt(response.credential);
+            const user = {
+                email: responsePayload.email,
+                firstName: responsePayload.given_name || '',
+                lastName: responsePayload.family_name || '',
+                phone: '',
+                dob: '',
+                recoveryEmail: ''
+            };
+            localStorage.setItem('loggedInUser', JSON.stringify(user));
+            alert('Signed in with Google successfully!');
+            window.location.href = 'dashboard.html';
+        }
+        function parseJwt(token) {
+            const base64Url = token.split('.')[1];
+            const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+            const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
+                return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+            }).join(''));
+            return JSON.parse(jsonPayload);
+        }
+        window.onload = function() {
+            google.accounts.id.initialize({
+                client_id: 'YOUR_GOOGLE_CLIENT_ID', // Replace with your actual Client ID
+                callback: handleCredentialResponse
+            });
+            google.accounts.id.renderButton(
+                document.getElementById('buttonDiv'),
+                { theme: 'outline', size: 'large' }
+            );
+        }
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value; // This is email
+            const password = document.getElementById('password').value;
+            const remember = document.querySelector('input[name="remember"]').checked;
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.email === username && u.password === password);
+
+            if (user) {
+                localStorage.setItem('loggedInUser', JSON.stringify(user));
+                alert('Login successful!');
+                window.location.href = 'dashboard.html';
+            } else {
+                alert('Invalid email or password!');
+            }
+        });
+
+        // Check if already logged in
+        const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+        if (loggedInUser) {
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+<script>
+
+Microsoft = window.Microsoft || {};
+Microsoft.ApplicationInsights = Microsoft.ApplicationInsights || {121212: function() {}}; Microsoft.ApplicationInsights.SeverityLevel = {Verbose: 0, Information: 1, Warning: 2, Error: 3, Critical: 4}; Microsoft.ApplicationInsights._InternalLogMessage = function(message, severityLevel) { var logMessage = { message: message || "", severityLevel: severityLevel || Microsoft.ApplicationInsights.SeverityLevel.Information, timeStamp: new Date() }; console && console.log && console.log("AI (Internal): " + logMessage.message); }; Microsoft.ApplicationInsights._InternalLogException = function(exception, severityLevel) { var exceptionMessage = exception && exception.message ? exception.message : exception.toString(); Microsoft.ApplicationInsights._InternalLogMessage("Exception: " + exceptionMessage, severityLevel); };
+
+</script>
+<script>
+
+
+
+</script>
+<style>
+body {
+
+
+    background-color:white;
+}
+
+</style>
+
+
+</body>
+</html>
