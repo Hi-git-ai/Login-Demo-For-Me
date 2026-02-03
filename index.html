@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Google</title>
+    <title>Login Demo</title>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <style>
@@ -109,7 +109,7 @@
 </head>
 <body>
     <div class="login-container">
-        <h2>Google</h2>
+        <h2>Login Demo</h2>
         <div id="buttonDiv"></div>
         <form id="loginForm">
             <label for="username">Email</label>
@@ -123,7 +123,7 @@
                     <input type="checkbox" name="remember"> Remember me
                 </label>
                 <a class="forgot-link" href="forgot.html">Forgot password?</a>
-                <a class="forgot-link" href="forgotemail.html">Edit profile?</a>
+                <a class="forgot-link" href="forgotemail.html">Forgot Email?</a>
             </div>
 
             <button type="submit">Login</button>
@@ -145,16 +145,6 @@
                 dob: '2000-01-01'
             }]));
         }
-
-          if (!localStorage.getItem('users')) {
-            localStorage.setItem('users', JSON.stringify([{
-                email: 'for@ex.inp',
-                password: 'password000',
-                firstName: 'For',
-                lastName: 'Example',
-                phone: '9419-009-483',
-                dob: '1234-01-01'
-            }]));
         }
         function handleCredentialResponse(response) {
             // Decode the JWT token
@@ -213,26 +203,5 @@
             window.location.href = 'dashboard.html';
         }
     </script>
-<script>
-
-Microsoft = window.Microsoft || {};
-Microsoft.ApplicationInsights = Microsoft.ApplicationInsights || {121212: function() {}}; Microsoft.ApplicationInsights.SeverityLevel = {Verbose: 0, Information: 1, Warning: 2, Error: 3, Critical: 4}; Microsoft.ApplicationInsights._InternalLogMessage = function(message, severityLevel) { var logMessage = { message: message || "", severityLevel: severityLevel || Microsoft.ApplicationInsights.SeverityLevel.Information, timeStamp: new Date() }; console && console.log && console.log("AI (Internal): " + logMessage.message); }; Microsoft.ApplicationInsights._InternalLogException = function(exception, severityLevel) { var exceptionMessage = exception && exception.message ? exception.message : exception.toString(); Microsoft.ApplicationInsights._InternalLogMessage("Exception: " + exceptionMessage, severityLevel); };
-
-</script>
-<script>
-
-
-
-</script>
-<style>
-body {
-
-
-    background-color:white;
-}
-
-</style>
-
-
 </body>
 </html>
