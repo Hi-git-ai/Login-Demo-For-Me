@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login Demo</title>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <style>
         body {
             background: #f5f0f0;
@@ -83,34 +82,11 @@
             text-decoration: none;
             font-size: 14px;
         }
-        .login-container .google-btn {
-            width: 100%;
-            padding: 12px;
-            background: #db4437;
-            color: #fff;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            cursor: pointer;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .login-container .google-btn:hover {
-            background: #c23321;
-        }
-        .login-container .google-btn img {
-            width: 20px;
-            height: 20px;
-            margin-right: 10px;
-        }
     </style>
 </head>
 <body>
     <div class="login-container">
         <h2>Login Demo</h2>
-        <div id="buttonDiv"></div>
         <form id="loginForm">
             <label for="username">Email</label>
             <input type="text" id="username" name="username" required>
@@ -145,40 +121,7 @@
                 dob: '2000-01-01'
             }]));
         }
-        }
-        function handleCredentialResponse(response) {
-            // Decode the JWT token
-            const responsePayload = parseJwt(response.credential);
-            const user = {
-                email: responsePayload.email,
-                firstName: responsePayload.given_name || '',
-                lastName: responsePayload.family_name || '',
-                phone: '',
-                dob: '',
-                recoveryEmail: ''
-            };
-            localStorage.setItem('loggedInUser', JSON.stringify(user));
-            alert('Signed in with Google successfully!');
-            window.location.href = 'dashboard.html';
-        }
-        function parseJwt(token) {
-            const base64Url = token.split('.')[1];
-            const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-            const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
-                return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-            }).join(''));
-            return JSON.parse(jsonPayload);
-        }
-        window.onload = function() {
-            google.accounts.id.initialize({
-                client_id: 'YOUR_GOOGLE_CLIENT_ID', // Replace with your actual Client ID
-                callback: handleCredentialResponse
-            });
-            google.accounts.id.renderButton(
-                document.getElementById('buttonDiv'),
-                { theme: 'outline', size: 'large' }
-            );
-        }
+
         document.getElementById('loginForm').addEventListener('submit', function(event) {
             event.preventDefault();
             const username = document.getElementById('username').value; // This is email
